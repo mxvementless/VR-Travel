@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}VR-Travel{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'vr/site.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Основная навигация">
+      <a class="brand" href="{% url 'tours:catalog' %}"><span aria-hidden="true">◈</span> VR-Travel</a>
+      <div class="navlinks">
+        <a href="{% url 'tours:catalog' %}">Экскурсии</a>
+        <a href="{% url 'hub' %}">Учебные проекты</a>
+        <a href="/api/">API</a>
+      </div>
+      <div class="account">
+        {% if user.is_authenticated %}
+          {% if user.is_staff or perms.tours.add_vrtour %}<a href="{% url 'tours:guide' %}">Гид</a>{% endif %}
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}">Админка</a>{% endif %}
+          <a href="{% url 'tours:bookings' %}">Мои брони</a>
+          <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="quiet" type="submit">Выйти</button></form>
+        {% else %}
+          <a href="{% url 'login' %}">Войти</a>
+          <a class="button compact secondary" href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+  <main class="wrap main">
+    {% for message in messages %}<div class="notice" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap footer"><span>VR-Travel</span><span>Каспийский университет им. Ш. Есенова · группа 24-2</span></footer>
+</body>
+</html>

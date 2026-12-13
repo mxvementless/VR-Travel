@@ -1,0 +1,54 @@
+{% extends 'tours/base.html' %}
+{% load static %}
+{% block title %}{{ tour.title }} · VR-Travel{% endblock %}
+{% block head %}
+{% if scenes %}
+<link rel="stylesheet" href="{% static 'vr/vendor/pannellum.css' %}">
+<script src="{% static 'vr/vendor/pannellum.js' %}" defer></script>
+<script src="{% static 'vr/panorama.js' %}" defer></script>
+{% endif %}
+{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'tours:catalog' %}">← Все экскурсии</a>
+<div class="detail-head">
+  <div><p class="eyebrow">{{ tour.destination.country }} / {{ tour.destination.region }}</p><h1>{{ tour.title }}</h1></div>
+  <div class="actions">
+    {% if tour.is_published %}<a class="button" href="{% url 'tours:book' tour.slug %}">Забронировать · {{ tour.price|floatformat:"-2" }} ₸</a>{% endif %}
+    {% if can_manage %}
+      <a class="button secondary" href="{% url 'tours:edit' tour.slug %}">Редактировать</a>
+      <a class="subtle-danger" href="{% url 'tours:delete' tour.slug %}">Удалить</a>
+    {% endif %}
+  </div>
+</div>
+{% if not tour.is_published %}<p class="notice">Черновик экскурсии</p>{% endif %}
+{% if scenes %}
+<section class="viewer" aria-label="Панорамы 360°">
+  <div id="panorama-viewer" data-first-scene="{{ scenes.0.pk }}" aria-label="Интерактивная панорама"></div>
+  <div class="scene-list" aria-label="Выбор сцены">
+    {% for scene in scenes %}
+    <button type="button" class="secondary" data-scene-id="{{ scene.pk }}" data-demo="{{ scene.is_demo|yesno:'yes,no' }}" aria-pressed="{{ forloop.first|yesno:'true,false' }}">{{ scene.title }}</button>
+    {% endfor %}
+    <span id="panorama-demo" class="muted" {% if not scenes.0.is_demo %}hidden{% endif %}>Учебная иллюстрация 360°</span>
+    <noscript>Для интерактивного просмотра включите JavaScript.</noscript>
+  </div>
+</section>
+{{ scenes_data|json_script:'vr-scenes-data' }}
+{% else %}<p class="notice">Панорамы для этой экскурсии ещё не добавлены.</p>{% endif %}
+<div class="details-grid">
+  <section class="panel">
+    <h2>О маршруте</h2>
+    <p>{{ tour.description|linebreaksbr }}</p>
+    <dl class="facts">
+      <div><dt>Длительность</dt><dd>{{ tour.duration_minutes }} мин</dd></div>
+      <div><dt>Рейтинг</dt><dd>{% if tour.avg_rating %}{{ tour.avg_rating|floatformat:1 }} / 5{% else %}Оценок пока нет{% endif %}</dd></div>
+      <div><dt>Гид</dt><dd>{{ tour.guide.get_full_name|default:tour.guide.username }}</dd></div>
+    </dl>
+  </section>
+  <section class="panel">
+    <div class="section-head"><h2>Отзывы</h2>{% if tour.is_published %}<a href="{% url 'tours:review' tour.slug %}">Оставить отзыв</a>{% endif %}</div>
+    {% for review in tour.reviews.all %}
+    <article class="review"><strong>{{ review.user.username }}</strong> <span class="muted">{{ review.rating }} / 5</span><p>{{ review.comment }}</p></article>
+    {% empty %}<p class="muted">Отзывов пока нет.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

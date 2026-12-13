@@ -1,0 +1,43 @@
+{% extends 'tours/base.html' %}
+{% load static %}
+{% block title %}Экскурсии по Мангистау · VR-Travel{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Казахстан / Мангистау</p>
+    <h1>Мангистау<br>в 360°</h1>
+    <p>Откройте панорамы Шеркалы, Бозжыры и Тузбаира. Выберите маршрут и забронируйте время сеанса.</p>
+    <a class="button" href="#catalog">Выбрать экскурсию <span aria-hidden="true">↓</span></a>
+  </div>
+  <p class="image-credit">Учебная иллюстрация Бозжыры</p>
+</section>
+<section id="catalog" class="catalog">
+  <div class="section-head">
+    <h2>Экскурсии</h2>
+    {% if can_add %}<a class="button secondary" href="{% url 'tours:create' %}">Новая экскурсия</a>{% endif %}
+  </div>
+  <form class="filters" method="get">
+    {% for field in filters %}
+      <div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+    {% endfor %}
+    <button type="submit">Найти</button>
+    {% if request.GET.q or request.GET.tag or request.GET.destination %}<a href="{% url 'tours:catalog' %}#catalog">Сбросить</a>{% endif %}
+  </form>
+  <div class="cards">
+    {% for tour in tours %}
+    <article class="card">
+      <a class="cover" href="{{ tour.get_absolute_url }}" aria-label="Открыть экскурсию «{{ tour.title }}»">
+        {% if tour.destination.cover %}<img src="{{ tour.destination.cover.url }}" alt="" loading="lazy" width="960" height="540">{% endif %}
+      </a>
+      <div class="card-body">
+        <p class="eyebrow">{% for tag in tour.tags.all %}{{ tag }}{% if not forloop.last %} / {% endif %}{% empty %}{{ tour.destination.region }}{% endfor %}</p>
+        <h3><a href="{{ tour.get_absolute_url }}">{{ tour.title }}</a></h3>
+        <p class="muted">{{ tour.description|truncatechars:116 }}</p>
+        <div class="card-meta"><span>{{ tour.duration_minutes }} мин · {{ tour.scenes_count }} × 360°</span><strong>{{ tour.price|floatformat:"-2" }} ₸</strong></div>
+      </div>
+    </article>
+    {% empty %}<p class="muted">Экскурсий по этому запросу пока нет.</p>{% endfor %}
+  </div>
+  {% include 'tours/pagination.html' %}
+</section>
+{% endblock %}

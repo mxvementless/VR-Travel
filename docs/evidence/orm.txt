@@ -1,0 +1,4 @@
+database=postgresql; tours=3
+card_queries_baseline=16; card_queries_optimized=2
+catalog_miss: sql=6; elapsed_ms=38.48
+catalog_hit: sql=5; elapsed_ms=10.47

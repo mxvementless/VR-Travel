@@ -1,0 +1,62 @@
+Creating test database for alias 'default' ('test_vr_travel')...
+
+Found 21 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, rest_framework, staticfiles
+  Apply all migrations: admin, auth, authtoken, contenttypes, sessions, tours
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying authtoken.0001_initial... OK
+  Applying authtoken.0002_auto_20160226_1747... OK
+  Applying authtoken.0003_tokenproxy... OK
+  Applying authtoken.0004_alter_tokenproxy_options... OK
+  Applying sessions.0001_initial... OK
+test_guide_write_permissions_and_owner_immutability (tours.tests.test_api.VRTravelAPITests.test_guide_write_permissions_and_owner_immutability) ... ok
+test_public_tours_destinations_details_and_scenes (tours.tests.test_api.VRTravelAPITests.test_public_tours_destinations_details_and_scenes) ... ok
+test_session_authentication (tours.tests.test_api.VRTravelAPITests.test_session_authentication) ... ok
+test_token_booking_auth_idor_and_input_ownership (tours.tests.test_api.VRTravelAPITests.test_token_booking_auth_idor_and_input_ownership) ... ok
+test_booking_creation_queues_after_commit_with_server_owner (tours.tests.test_web.VRTravelWebTests.test_booking_creation_queues_after_commit_with_server_owner) ... ok
+test_booking_ownership_and_http_methods (tours.tests.test_web.VRTravelWebTests.test_booking_ownership_and_http_methods) ... ok
+test_cache_miss_hit_invalidation_and_refill (tours.tests.test_web.VRTravelWebTests.test_cache_miss_hit_invalidation_and_refill) ... ok
+test_cancelled_and_expired_bookings_are_not_confirmed (tours.tests.test_web.VRTravelWebTests.test_cancelled_and_expired_bookings_are_not_confirmed) ... ok
+test_filters_and_public_catalog (tours.tests.test_web.VRTravelWebTests.test_filters_and_public_catalog) ... ok
+test_guide_create_update_delete_and_draft_visibility (tours.tests.test_web.VRTravelWebTests.test_guide_create_update_delete_and_draft_visibility) ... ok
+test_hub_links_to_real_catalog_and_health (tours.tests.test_web.VRTravelWebTests.test_hub_links_to_real_catalog_and_health) ... ok
+test_mail_failure_preserves_confirmation_then_retries (tours.tests.test_web.VRTravelWebTests.test_mail_failure_preserves_confirmation_then_retries) ... ok
+test_model_relationships_and_constraints (tours.tests.test_web.VRTravelWebTests.test_model_relationships_and_constraints) ... ok
+test_past_booking_and_bad_tour_values (tours.tests.test_web.VRTravelWebTests.test_past_booking_and_bad_tour_values) ... ok
+test_registration_login_logout_and_csrf (tours.tests.test_web.VRTravelWebTests.test_registration_login_logout_and_csrf) ... ok
+test_review_validated_and_unique (tours.tests.test_web.VRTravelWebTests.test_review_validated_and_unique) ... ok
+test_seed_is_disabled_outside_demo (tours.tests.test_web.VRTravelWebTests.test_seed_is_disabled_outside_demo) ... ok
+test_seed_is_idempotent_and_keeps_existing_changes (tours.tests.test_web.VRTravelWebTests.test_seed_is_idempotent_and_keeps_existing_changes) ... ok
+test_task_confirmation_and_idempotency (tours.tests.test_web.VRTravelWebTests.test_task_confirmation_and_idempotency) ... ok
+test_tour_detail_has_safe_interactive_viewer (tours.tests.test_web.VRTravelWebTests.test_tour_detail_has_safe_interactive_viewer) ... ok
+test_upload_checks_content_size_and_uuid (tours.tests.test_web.VRTravelWebTests.test_upload_checks_content_size_and_uuid) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 12.254s
+
+OK
+Destroying test database for alias 'default' ('test_vr_travel')...
+
+  Applying tours.0001_initial... OK
+System check identified no issues (0 silenced).

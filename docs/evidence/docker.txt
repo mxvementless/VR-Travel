@@ -1,0 +1,8 @@
+Docker Compose standalone v2.39.4 on Windows
+docker-compose config --quiet: exit 0
+docker-compose config --services: db, redis, web, worker
+docker-compose ps: exit 1, named pipe //./pipe/docker_engine does not exist
+docker-compose build: exit 1, named pipe //./pipe/docker_engine does not exist
+Docker image and container execution: NOT VERIFIED
+actionlint 1.7.7: workflow validated locally
+GitHub Actions run and branch protection: NOT VERIFIED, no remote repository supplied

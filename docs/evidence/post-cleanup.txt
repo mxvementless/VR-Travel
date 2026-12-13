@@ -1,0 +1,18 @@
+VR-Travel publication checks
+Local application: HTTP 200 health and PostgreSQL-backed catalog API.
+Celery: worker replied to inspect ping on the existing Redis broker.
+Migrations: migrate --check OK; makemigrations --check --dry-run reported no changes.
+Clean Git snapshot: Django check OK; collectstatic copied 170 files.
+Clean Git snapshot: all 21 Django and DRF tests passed on PostgreSQL (12.084s).
+Coverage: 817 statements, 101 missed, 88%; threshold 70% passed.
+Ruff: all checks passed. Dependency check: 30 packages, all compatible.
+Docker Compose v2.39.4 config validation passed. Services: db, redis, web, worker.
+actionlint: GitHub workflow passed static validation.
+Static HTTP check: 7 required assets and all 9 demo images returned HTTP 200.
+Chrome: checked original Figma iframe route and startup canvas and AI input.
+Chrome: checked Django catalog, both panorama scenes, hotspot, zoom and drag.
+Chrome: 390 px mobile viewport, no horizontal overflow; zero uncaught page errors.
+Original HTML SHA-256: 82f665120557d7e3ac34c1f82966f773473e593744f888ad5ac393864af8d40d.
+Original embedded startup code and Figma definitions match the working hub byte for byte.
+Gitleaks v8.30.1: no leaks found in the Git-selected files.
+Docker Engine and remote GitHub Actions execution: not verified.

@@ -1,0 +1,24 @@
+{% extends 'tours/base.html' %}
+{% load static %}
+{% block title %}Бронирование · VR-Travel{% endblock %}
+{% block head %}{% if booking.status == 'PENDING' %}<script src="{% static 'vr/booking.js' %}" defer></script>{% endif %}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'tours:bookings' %}">← Мои бронирования</a>
+<section class="panel narrow">
+  <span class="status status-{{ booking.status|lower }}">{{ booking.get_status_display }}</span>
+  <h1>{{ booking.tour.title }}</h1>
+  <p>Сеанс {{ booking.scheduled_at|date:'d.m.Y \в H:i' }} (UTC+5)</p>
+  {% if booking.status == 'PENDING' %}
+    <p class="muted" data-booking-status="{% url 'tours:booking-status' booking.pk %}">VR-код появится здесь после подтверждения.</p>
+    <p><a href="{{ booking.get_absolute_url }}">Проверить статус</a></p>
+  {% elif booking.status == 'CONFIRMED' %}
+    <p class="eyebrow">Ваш код доступа</p>
+    <p class="vr-code"><code>{{ booking.vr_code }}</code></p>
+  {% endif %}
+  {% if booking.status != 'CANCELLED' %}
+  <form method="post" action="{% url 'tours:booking-cancel' booking.pk %}">{% csrf_token %}
+    <button class="secondary" type="submit">Отменить бронирование</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

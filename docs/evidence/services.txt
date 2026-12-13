@@ -1,0 +1,9 @@
+PostgreSQL 16.16; Redis 7.4.11
+Redis DB 0 cache miss: key absent
+Redis key :1:vr_travel:tour_catalog_ids; TTL after fill=300s
+Cache hit: key reused
+Post-save signal after commit: key absent
+Next request refills the cache
+HTTP 201 with worker stopped: DB status PENDING; Redis DB 1 queue length 0 -> 1
+Real Celery 5.6.3 solo worker: PENDING -> CONFIRMED; valid code; console email emitted; Redis queue drained.
+Real worker repeated the confirmation task: same code and notification timestamp; no duplicate console email.

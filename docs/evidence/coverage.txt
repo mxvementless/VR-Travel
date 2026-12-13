@@ -1,0 +1,29 @@
+Name                                                Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------------------
+config\__init__.py                                      2      0   100%
+config\asgi.py                                          4      4     0%   1-6
+config\celery.py                                        6      0   100%
+config\settings.py                                     67     13    81%   13, 64, 76, 128-137
+config\urls.py                                         10      0   100%
+config\wsgi.py                                          4      4     0%   1-6
+tours\__init__.py                                       0      0   100%
+tours\admin.py                                         38      1    97%   44
+tours\api_urls.py                                       7      0   100%
+tours\api_views.py                                     75      1    99%   92
+tours\apps.py                                           6      0   100%
+tours\forms.py                                         27      0   100%
+tours\management\__init__.py                            0      0   100%
+tours\management\commands\__init__.py                   0      0   100%
+tours\management\commands\benchmark_vr_catalog.py      37     37     0%   1-51
+tours\management\commands\requeue_vr_bookings.py       14     14     0%   1-21
+tours\management\commands\seed_vr_data.py              46      2    96%   55, 72
+tours\models.py                                       133     13    90%   29, 37, 55-66, 160-161, 196, 217
+tours\permissions.py                                   21      0   100%
+tours\serializers.py                                   58      1    98%   82
+tours\services.py                                      51      7    86%   60-67
+tours\signals.py                                       14      0   100%
+tours\tasks.py                                         38      0   100%
+tours\urls.py                                           4      0   100%
+tours\views.py                                        155      4    97%   35, 62, 226-227
+---------------------------------------------------------------------------------
+TOTAL                                                 817    101    88%

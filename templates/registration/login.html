@@ -1,0 +1,14 @@
+{% extends 'tours/base.html' %}
+{% block title %}Вход · VR-Travel{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Войти</h1>
+  <form class="fields" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button type="submit">Войти</button>
+  </form>
+  <p>Новый аккаунт? <a href="{% url 'register' %}">Регистрация</a></p>
+</section>
+{% endblock %}

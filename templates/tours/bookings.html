@@ -1,0 +1,15 @@
+{% extends 'tours/base.html' %}
+{% block title %}Мои бронирования · VR-Travel{% endblock %}
+{% block content %}
+<h1>Мои бронирования</h1>
+<div class="table-list">
+  {% for booking in bookings %}
+    <a class="panel table-row" href="{{ booking.get_absolute_url }}">
+      <strong>{{ booking.tour.title }}</strong>
+      <time datetime="{{ booking.scheduled_at|date:'c' }}">{{ booking.scheduled_at|date:'d.m.Y H:i' }}</time>
+      <span class="status status-{{ booking.status|lower }}">{{ booking.get_status_display }}</span>
+    </a>
+  {% empty %}<p>Здесь появятся ваши бронирования. <a href="{% url 'tours:catalog' %}">Выбрать экскурсию</a></p>{% endfor %}
+</div>
+{% include 'tours/pagination.html' %}
+{% endblock %}

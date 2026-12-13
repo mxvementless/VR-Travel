@@ -1,0 +1,16 @@
+{% extends 'tours/base.html' %}
+{% block title %}{{ title }} · VR-Travel{% endblock %}
+{% block content %}
+<a class="back" href="{% if tour %}{{ tour.get_absolute_url }}{% elif object %}{{ object.get_absolute_url }}{% else %}{% url 'tours:catalog' %}{% endif %}">← Назад</a>
+<section class="panel narrow">
+  <h1>{{ title }}</h1>
+  {% if tour %}<p class="muted">{{ tour.title }}</p>{% endif %}
+  {% if form.scheduled_at %}<p>Время сеанса по Мангистау (UTC+5).</p>{% endif %}
+  <form class="fields" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">{{ submit }}</button>
+  </form>
+  {% if form.password1 %}<p>Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+Hub: Figma tab selects original iframe URL.
+Hub: original startup iframe and AI guide input open; canvases: 1
+Catalog and Pannellum: 3 cards; local images, WebGL canvas, hotspot, scene selector, zoom and drag.
+390 px layout has no horizontal overflow.
+Page errors observed: 0 
+Chrome: session login, booking form, automatic status refresh and valid VR code.
+Chrome: second account gets HTTP 404; owner cancels and code disappears.

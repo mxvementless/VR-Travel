@@ -1,0 +1,12 @@
+{% extends 'tours/base.html' %}
+{% block title %}Удалить экскурсию · VR-Travel{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Удалить «{{ object.title }}»?</h1>
+  <p>Сцены и отзывы этой экскурсии тоже будут удалены.</p>
+  <form class="actions" method="post">{% csrf_token %}
+    <button class="danger" type="submit">Удалить экскурсию</button>
+    <a href="{{ object.get_absolute_url }}">Вернуться</a>
+  </form>
+</section>
+{% endblock %}

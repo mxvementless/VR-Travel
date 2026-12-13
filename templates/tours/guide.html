@@ -1,0 +1,17 @@
+{% extends 'tours/base.html' %}
+{% block title %}Кабинет гида · VR-Travel{% endblock %}
+{% block content %}
+<div class="section-head"><h1>Кабинет гида</h1>
+{% if user.is_staff or perms.tours.add_vrtour %}<a class="button" href="{% url 'tours:create' %}">Новая экскурсия</a>{% endif %}
+</div>
+<div class="table-list">
+{% for tour in tours %}
+  <div class="panel table-row">
+    <a href="{{ tour.get_absolute_url }}"><strong>{{ tour.title }}</strong></a>
+    <span>{% if tour.is_published %}Опубликовано{% else %}Черновик{% endif %}</span>
+    <a href="{% url 'tours:edit' tour.slug %}">Редактировать</a>
+  </div>
+{% empty %}<p class="muted">У вас пока нет экскурсий.</p>{% endfor %}
+</div>
+{% include 'tours/pagination.html' %}
+{% endblock %}
